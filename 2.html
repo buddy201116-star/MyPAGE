@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Яндекс — Презентация и опрос</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e6e9ed;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 500;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #6c757d;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #fc3f1d;
+            border-bottom: 3px solid #fc3f1d;
+            background: white;
+        }
+
+        .content {
+            padding: 28px 24px 32px;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        /* стили внутри вкладок */
+        .company-logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            font-size: 13px;
+            color: #fc3f1d;
+            margin-bottom: 24px;
+            border-left: 3px solid #fc3f1d;
+            padding-left: 12px;
+        }
+
+        .invite-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 16px 0 8px;
+        }
+
+        .date-block {
+            background: #f0f2f5;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #1e2a3a;
+        }
+
+        .program-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            gap: 12px;
+        }
+
+        .program-item::before {
+            content: "✓";
+            color: #fc3f1d;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1a1a2e;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            margin-top: 20px;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #fc3f1d;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 24px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .submit-btn {
+            background: #fc3f1d;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 12px;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab1">📄 Приглашение</button>
+        <button class="tab-btn" data-tab="tab2">📊 Опрос</button>
+    </div>
+
+    <!-- Приглашение -->
+    <div id="tab1" class="content active">
+        <div class="company-logo">Яндекс</div>
+        <div class="badge">Новые возможности для бизнеса</div>
+
+        <div class="invite-title">Технологии, которые двигают бизнес</div>
+        <p style="color: #334155; margin: 8px 0 12px;">Приглашаем на онлайн-презентацию ключевых решений 2026</p>
+
+        <div class="date-block">
+            📅 20 мая 2026 · 11:00 МСК<br>
+            🖥 Яндекс Телемост
+        </div>
+
+        <div class="program-item">Яндекс Cloud — снижение IT-затрат на 40%</div>
+        <div class="program-item">YandexGPT — внедрение AI без кода</div>
+        <div class="program-item">Корпоративное такси — полный контроль расходов</div>
+
+        <a href="#" class="btn">🌐 Зарегистрироваться</a>
+        <div class="footer-note">Ссылка придёт на почту · Участие бесплатное</div>
+    </div>
+
+    <!-- Опрос (анонимный, 8 вопросов) -->
+    <div id="tab2" class="content">
+        <div class="company-logo" style="font-size: 22px;">📋 Анонимный опрос</div>
+        <div class="badge">Обратная связь по презентации</div>
+
+        <div class="question">
+            <p>1. Оцените актуальность темы (1–5)</p>
+            <input type="text" placeholder="1 2 3 4 5">
+        </div>
+
+        <div class="question">
+            <p>2. Какой сервис полезнее для вас?</p>
+            <select>
+                <option>Яндекс Cloud</option>
+                <option>YandexGPT</option>
+                <option>Корпоративное такси</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <p>3. Планируете внедрять AI в ближайшие 6 месяцев?</p>
+            <div class="radio-group">
+                <label><input type="radio" name="ai"> Да</label>
+                <label><input type="radio" name="ai"> Нет</label>
+                <label><input type="radio" name="ai"> В планах</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>4. Бюджет на IT в 2026 году</p>
+            <select>
+                <option>&lt; 1 млн ₽</option>
+                <option>1–5 млн ₽</option>
+                <option>&gt; 5 млн ₽</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <p>5. Что мешает использовать Яндекс Cloud?</p>
+            <select>
+                <option>Не хватает информации</option>
+                <option>Бюджет</option>
+                <option>Уже работаем с другим облаком</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <p>6. Готовы к пилотному проекту в 2026?</p>
+            <div class="radio-group">
+                <label><input type="radio" name="pilot"> Да</label>
+                <label><input type="radio" name="pilot"> Нужна консультация</label>
+                <label><input type="radio" name="pilot"> Нет</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>7. Ваша отрасль</p>
+            <input type="text" placeholder="Например, ритейл, логистика, госсектор">
+        </div>
+
+        <div class="question">
+            <p>8. Получить коммерческое предложение?</p>
+            <div class="radio-group">
+                <label><input type="radio" name="kp"> Да</label>
+                <label><input type="radio" name="kp"> Нет</label>
+            </div>
+        </div>
+
+        <button class="submit-btn">📩 Отправить анонимно</button>
+        <div class="footer-note">Форма создана в Яндекс Формах · Данные не сохраняются</div>
+    </div>
+</div>
+
+<script>
+    // переключение вкладок
+    const btns = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.content');
+
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            contents.forEach(c => c.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
